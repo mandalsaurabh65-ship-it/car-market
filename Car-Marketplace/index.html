@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREMIUM CAR MARKET</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-light: #f8fafc;
+            --card-glass: rgba(255, 255, 255, 0.45);
+            --header-glass: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-blue: #0284c7;
+            --accent-purple: #7c3aed;
+            --premium-gradient: linear-gradient(135deg, #7c3aed 0%, #0284c7 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* --- LIGHT BACKGROUND CAR IMAGE WITH SOFT OVERLAY --- */
+            background: 
+                linear-gradient(rgba(248, 250, 252, 0.45), rgba(241, 245, 249, 0.65)),
+                url('https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=1920') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* --- GLASS NAVBAR --- */
+        header {
+            background: var(--header-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            font-size: 1.6rem;
+            color: var(--accent-blue);
+            filter: drop-shadow(0 2px 8px rgba(2, 132, 199, 0.3));
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1;
+            color: var(--text-main);
+        }
+        .logo-text span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--accent-purple);
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin: 0; padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 2px;
+            background: var(--premium-gradient);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .sell-btn {
+            background: var(--premium-gradient);
+            background-size: 200% auto;
+            color: #fff;
+            border: none;
+            padding: 11px 24px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.25);
+        }
+        .sell-btn:hover { 
+            background-position: right center;
+            transform: translateY(-1px);
+        }
+
+        /* --- AUTH BUTTON / AVATAR --- */
+        .auth-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .login-trigger-btn {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        .login-trigger-btn:hover {
+            color: var(--text-main);
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .user-gmail-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--premium-gradient);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+            border: 2px solid #fff;
+            display: none;
+        }
+
+        /* --- GLASS MODAL POPUP --- */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .auth-modal-content {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal:hover { color: var(--text-main); }
+
+        /* --- PAGE VIEWS --- */
+        .page-view {
+            display: none;
+            padding: 40px 50px;
+        }
+        .page-view.active {
+            display: block;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            text-align: center;
+            padding: 40px 0 60px 0;
+        }
+        .hero-main-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #0f172a 30%, #334155 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- GLASS EXCLUSIVE PANEL --- */
+        .exclusive-panel {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+        .exclusive-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
+        }
+        .exclusive-item { 
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center; 
+            cursor: pointer; 
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .exclusive-item:hover { 
+            transform: translateY(-5px); 
+            background: rgba(255, 255, 255, 0.8);
+            border-color: var(--accent-blue);
+            box-shadow: 0 8px 25px rgba(2, 132, 199, 0.1);
+        }
+        .exclusive-item h4 {
+            color: var(--text-main);
+            margin: 10px 0 5px 0;
+        }
+        .exclusive-item img { width: 100%; height: 140px; object-fit: contain; }
+
+        /* --- GLASS OFFERS MARKET GRID --- */
+        .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
+        .offer-card { 
+            background: var(--card-glass); 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px; 
+            overflow: hidden; 
+            border: 1px solid var(--glass-border); 
+            cursor: pointer; 
+            transition: 0.3s;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+        }
+        .offer-card:hover { 
+            border-color: var(--accent-blue); 
+            transform: translateY(-5px); 
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
+        }
+        .offer-card img { width: 100%; height: 180px; object-fit: cover; }
+        .car-info { padding: 20px; color: var(--text-main); }
+        .car-info h3 { margin: 0 0 8px 0; font-size: 1.15rem; }
+        .car-info p { color: var(--text-muted); margin: 0; font-size: 0.9rem; }
+        .price-tag { font-size: 1.3rem; font-weight: 800; color: #059669; margin-top: 12px; }
+
+        /* --- DETAILS PAGE --- */
+        .details-container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; }
+        .main-image-wrapper { background: rgba(255,255,255,0.4); border: 1px solid var(--glass-border); border-radius: 20px; height: 350px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.03); }
+        .main-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .slider-controls { display: flex; justify-content: space-between; margin: 15px 0; }
+        .thumb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .thumb-item { height: 75px; border-radius: 12px; overflow: hidden; cursor: pointer; border: 2px solid transparent; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .thumb-item.active { border-color: var(--accent-blue); box-shadow: 0 0 12px rgba(2, 132, 199, 0.3); }
+        .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .details-info-box { 
+            background: var(--card-glass); 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px; 
+            padding: 30px; 
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+        }
+        .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0; background: rgba(255,255,255,0.4); padding: 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.5); }
+        .spec-item { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
+        .spec-item span { display: block; color: var(--text-main); font-size: 1.15rem; font-weight: 800; margin-top: 4px; }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: #fff; border: none; padding: 12px; width: 100%;
+            font-weight: 700; border-radius: 50px; cursor: pointer; margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+        }
+
+        /* --- GLASS FORM PANEL --- */
+        .form-panel { 
+            max-width: 550px; 
+            margin: 0 auto; 
+            background: var(--card-glass); 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border); 
+            padding: 35px; 
+            border-radius: 24px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05); 
+        }
+        .form-panel h2 { color: var(--text-main); margin-top: 0; margin-bottom: 25px; }
+        
+        input, select { 
+            width: 100%; 
+            padding: 12px 16px; 
+            margin-bottom: 18px; 
+            background: rgba(255, 255, 255, 0.6); 
+            border: 1px solid rgba(0, 0, 0, 0.08); 
+            border-radius: 10px; 
+            color: var(--text-main); 
+            font-weight: 600;
+            box-sizing: border-box; 
+            transition: 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .upload-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+        .upload-box { background: rgba(255, 255, 255, 0.5); border: 1px dashed rgba(2, 132, 199, 0.4); border-radius: 10px; padding: 10px; text-align: center; }
+        .upload-box label { font-size: 0.75rem; color: var(--accent-blue); display: block; margin-bottom: 5px; font-weight: 700; text-transform: uppercase; }
+        .upload-box input { margin-bottom: 0; padding: 3px; font-size: 0.8rem; background: transparent; border: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <header>
+        <div class="brand-logo" onclick="switchPage('home')">
+            <i class="fa-solid fa-car-side logo-icon"></i>
+            <div class="logo-text">Premium<span>Car Market</span></div>
+        </div>
+        <ul class="nav-links">
+            <li><a id="nav-home" class="active" onclick="switchPage('home')">Home</a></li>
+            <li><a id="nav-browse" onclick="switchPage('browse')">Browse Cars</a></li>
+            <li><a id="nav-about" onclick="switchPage('about')">About</a></li>
+        </ul>
+        <div class="nav-right">
+            <button class="sell-btn" onclick="switchPage('sell')">Sell Your Car</button>
+            
+            <!-- Login/Register Button Box -->
+            <div class="auth-container" onclick="openAuthModal()">
+                <div id="loginBtn" class="login-trigger-btn">
+                    <i class="fa-regular fa-user"></i> Login
+                </div>
+                <div id="userAvatar" class="user-gmail-avatar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Popup Modal For Login/Register -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="close-modal" onclick="closeAuthModal(event)">&times;</span>
+            <h3 style="text-align: center; margin-top: 0; letter-spacing: 1px; color: var(--text-main);" id="modalTitle">Register / Login</h3>
+            <form id="modalAuthForm" onsubmit="submitAuthForm(event)">
+                <input type="text" id="authName" placeholder="Full Name" required>
+                <input type="tel" id="authPhone" placeholder="Phone Number" required>
+                <input type="password" id="authPass" placeholder="Password" required>
+                <button type="submit" class="sell-btn" style="width: 100%; padding: 12px; margin-top: 10px;">Submit & Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- === SCREEN 1: HOME PAGE === -->
+    <div id="page-home" class="page-view active">
+        <div class="hero-section">
+            <h1 class="hero-main-title">Car Market</h1>
+            <button class="sell-btn" onclick="switchPage('browse')">Explore Collection</button>
+        </div>
+
+        <!-- EXCLUSIVE OFFERS PANEL -->
+        <div class="exclusive-panel">
+            <h3 style="text-align: center; margin-top: 0; letter-spacing: 2px; color: var(--text-main); font-weight: 800;">EXCLUSIVE OFFERS</h3>
+            <div id="exclusiveOffersGrid" class="exclusive-grid">
+                <!-- Javascript will load top 3 cars here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- === SCREEN 2: BROWSE MARKET === -->
+    <div id="page-browse" class="page-view">
+        <h2 style="text-align: center; letter-spacing: 1px; color: var(--text-main); font-weight: 800; margin-bottom: 30px;">LIVE STOCK MARKETPLACE</h2>
+        <div id="liveMarketGrid" class="offers-grid"></div>
+    </div>
+
+    <!-- === SCREEN 3: CAR DETAILS PAGE === -->
+    <div id="page-details" class="page-view">
+        <button class="sell-btn" style="margin-bottom: 20px;" onclick="switchPage('browse')">← Back to Market</button>
+        <div class="details-container">
+            <div>
+                <div class="main-image-wrapper">
+                    <img id="detailMainImg" src="">
+                </div>
+                <div class="slider-controls">
+                    <button class="sell-btn" onclick="changeSlide(-1)">Prev</button>
+                    <button class="sell-btn" onclick="changeSlide(1)">Next</button>
+                </div>
+                <div class="thumb-grid">
+                    <div class="thumb-item active" id="t0" onclick="setSlide(0)"><img id="thumb0" src=""></div>
+                    <div class="thumb-item" id="t1" onclick="setSlide(1)"><img id="thumb1" src=""></div>
+                    <div class="thumb-item" id="t2" onclick="setSlide(2)"><img id="thumb2" src=""></div>
+                    <div class="thumb-item" id="t3" onclick="setSlide(3)"><img id="thumb3" src=""></div>
+                </div>
+            </div>
+            <div class="details-info-box">
+                <h1 id="detailTitle" style="margin-top: 0; color: var(--text-main);">CAR MODEL</h1>
+                <div class="spec-grid">
+                    <div class="spec-item">Price<span>₹<span id="detailPrice">0</span> Lakh</span></div>
+                    <div class="spec-item">KMs Driven<span><span id="detailKm">0</span> KM</span></div>
+                    <div class="spec-item">Fuel Type<span><span id="detailFuel">Petrol</span></span></div>
+                    <div class="spec-item">Owner<span>1st Owner</span></div>
+                </div>
+                <button id="deleteCarBtn" class="delete-btn" style="display: none;" onclick="deleteCurrentCar()">❌ Remove Listing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- === SCREEN 4: SELL CAR === -->
+    <div id="page-sell" class="page-view">
+        <div class="form-panel">
+            <h2 style="text-align: center;">List Your Car (Upload 4 Photos)</h2>
+            <form id="listingForm" onsubmit="handleCarSubmission(event)">
+                <input type="text" id="formModel" placeholder="Car Model (e.g. Thar, Creta)" required>
+                <input type="text" id="formBrand" placeholder="Brand (e.g. Mahindra, Hyundai)" required>
+                <input type="number" id="formPrice" placeholder="Price (In Lakhs)" required>
+                <input type="number" id="formKm" placeholder="KM Driven" required>
+                <select id="formFuel"><option>Petrol</option><option>Diesel</option><option>CNG</option></select>
+                
+                <div class="upload-row">
+                    <div class="upload-box"><label>Front View</label><input type="file" id="imgFront" accept="image/*" required></div>
+                    <div class="upload-box"><label>Side View</label><input type="file" id="imgSide" accept="image/*" required></div>
+                    <div class="upload-box"><label>Rear View</label><input type="file" id="imgRear" accept="image/*" required></div>
+                    <div class="upload-box"><label>Interior View</label><input type="file" id="imgInterior" accept="image/*" required></div>
+                </div>
+
+                <button type="submit" class="sell-btn" style="width: 100%; padding: 12px;">Upload Car to Market</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- === SCREEN 5: ABOUT === -->
+    <div id="page-about" class="page-view">
+        <div class="form-panel" style="max-width: 400px; text-align: center;">
+            <h2 style="margin-top:0;">About Owner</h2>
+            <p style="font-size: 1.1rem; margin: 10px 0;"><strong>Name:</strong> Saurabh Mandal</p>
+            <p style="font-size: 1.1rem; color: var(--accent-blue); margin: 10px 0;"><strong>Email:</strong> mandaksaurabh65@gmail.com</p>
+        </div>
+    </div>
+
+    <script>
+        let currentPhotos = [];
+        let activeIdx = 0;
+        let currentCarIndexInStorage = null;
+
+        const defaultCars = [
+            { title: 'Mahindra Thar LX 4x4', brand: 'Mahindra', model: 'Thar', price: '14.50', km: '8200', fuel: 'Diesel', imgF: 'https://2.bp.blogspot.com/-_o9B4MIdY-g/X0Pbe5Nq37I/AAAAAAAABmU/oXyD_N861bY6E9Rov2Kx79V0I6G1mCOYgCLcBGAsYHQ/s1600/mahindra-thar-2020-mystic-copper.png', imgS: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600', imgR: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600', imgI: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=600', isDefault: true },
+            { title: 'Mahindra Scorpio-N Z8L', brand: 'Mahindra', model: 'Scorpio-N', price: '21.00', km: '11500', fuel: 'Diesel', imgF: 'https://ic1.maxabout.us/autos/cars/m/2022/6/mahindra-scorpio-n-front-view.png', imgS: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600', imgR: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600', imgI: 'https://images.unsplash.com/photo-1563720223185-11003d516935?w=600', isDefault: true },
+            { title: 'Hyundai Creta SX', brand: 'Hyundai', model: 'Creta', price: '12.90', km: '18500', fuel: 'Diesel', imgF: 'https://imgd.aeplcdn.com/664x374/n/cw/ec/141125/creta-exterior-right-front-three-quarter-3.jpeg?isig=0&q=80', imgS: 'https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=600', imgR: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600', imgI: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600', isDefault: true }
+        ];
+
+        window.onload = function() {
+            loadSavedCars();
+            checkUserLogin(); 
+        };
+
+        function openAuthModal() {
+            const savedName = localStorage.getItem('marketUserName');
+            if (savedName) {
+                if (confirm(`Hello ${savedName}, do you want to Logout?`)) {
+                    localStorage.removeItem('marketUserName');
+                    localStorage.removeItem('marketUserPhone');
+                    localStorage.removeItem('marketUserPass');
+                    checkUserLogin();
+                }
+            } else {
+                document.getElementById('authModal').style.display = 'flex';
+            }
+        }
+
+        function closeAuthModal(e) {
+            if(e) e.stopPropagation();
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        function submitAuthForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('authName').value.trim();
+            const phone = document.getElementById('authPhone').value.trim();
+            const pass = document.getElementById('authPass').value.trim();
+
+            if(name && phone && pass) {
+                localStorage.setItem('marketUserName', name);
+                localStorage.setItem('marketUserPhone', phone);
+                localStorage.setItem('marketUserPass', pass);
+                
+                document.getElementById('modalAuthForm').reset();
+                closeAuthModal();
+                checkUserLogin();
+            }
+        }
+
+        function checkUserLogin() {
+            const name = localStorage.getItem('marketUserName');
+            const loginBtn = document.getElementById('loginBtn');
+            const userAvatar = document.getElementById('userAvatar');
+
+            if (name) {
+                loginBtn.style.display = 'none';
+                userAvatar.innerText = name.charAt(0); 
+                userAvatar.style.display = 'flex';
+                userAvatar.title = `Logged in as ${name}`;
+            } else {
+                loginBtn.style.display = 'flex';
+                userAvatar.style.display = 'none';
+            }
+        }
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById('page-' + pageId).classList.add('active');
+            const nav = document.getElementById('nav-' + pageId);
+            if(nav) nav.classList.add('active');
+        }
+
+        function openCarDetails(title, brand, price, km, fuel, f, s, r, i, storageIndex = null) {
+            document.getElementById('detailTitle').innerText = title;
+            document.getElementById('detailPrice').innerText = price;
+            document.getElementById('detailKm').innerText = km;
+            document.getElementById('detailFuel').innerText = fuel;
+
+            currentPhotos = [f, s, r, i];
+            currentCarIndexInStorage = storageIndex;
+
+            const delBtn = document.getElementById('deleteCarBtn');
+            if(storageIndex !== null) delBtn.style.display = 'block';
+            else delBtn.style.display = 'none';
+
+            setSlide(0);
+            switchPage('details');
+        }
+
+        function setSlide(idx) {
+            activeIdx = idx;
+            document.getElementById('detailMainImg').src = currentPhotos[activeIdx];
+            document.querySelectorAll('.thumb-item').forEach((t, i) => t.classList.toggle('active', i === idx));
+            for(let i=0; i<4; i++) {
+                document.getElementById('thumb' + i).src = currentPhotos[i];
+            }
+        }
+
+        function changeSlide(dir) {
+            let next = activeIdx + dir;
+            if(next >= 4) next = 0;
+            if(next < 0) next = 3;
+            setSlide(next);
+        }
+
+        function loadSavedCars() {
+            let cars = JSON.parse(localStorage.getItem('uploadedCars')) || [];
+            
+            const liveGrid = document.getElementById('liveMarketGrid');
+            const exclGrid = document.getElementById('exclusiveOffersGrid');
+            
+            if(liveGrid) liveGrid.innerHTML = '';
+            if(exclGrid) exclGrid.innerHTML = '';
+            
+            cars.forEach((car, index) => {
+                if(liveGrid) {
+                    const cardBrowse = document.createElement('div');
+                    cardBrowse.className = 'offer-card';
+                    cardBrowse.onclick = function() {
+                        openCarDetails(`${car.brand} ${car.model}`, car.brand, car.price, car.km, car.fuel, car.imgF, car.imgS, car.imgR, car.imgI, index);
+                    };
+                    cardBrowse.innerHTML = `
+                        <img src="${car.imgF}">
+                        <div class="car-info">
+                            <h3>${car.brand} ${car.model}</h3>
+                            <p>${Number(car.km).toLocaleString('en-IN')} KM • ${car.fuel}</p>
+                            <div class="price-tag">₹${car.price} Lakh</div>
+                        </div>
+                    `;
+                    liveGrid.appendChild(cardBrowse);
+                }
+            });
+
+            let homeDisplayList = [];
+            
+            cars.slice().reverse().forEach((car, idx) => {
+                homeDisplayList.push({
+                    title: `${car.brand} ${car.model}`,
+                    brand: car.brand,
+                    model: car.model,
+                    price: car.price,
+                    km: car.km,
+                    fuel: car.fuel,
+                    imgF: car.imgF,
+                    imgS: car.imgS,
+                    imgR: car.imgR,
+                    imgI: car.imgI,
+                    isDefault: false,
+                    originalIndex: cars.length - 1 - idx
+                });
+            });
+
+            defaultCars.forEach(defCar => {
+                if(homeDisplayList.length < 3) {
+                    homeDisplayList.push(defCar);
+                }
+            });
+
+            homeDisplayList.slice(0, 3).forEach(car => {
+                if(exclGrid) {
+                    const cardHome = document.createElement('div');
+                    cardHome.className = 'exclusive-item';
+                    cardHome.onclick = function() {
+                        openCarDetails(car.title || `${car.brand} ${car.model}`, car.brand, car.price, car.km, car.fuel, car.imgF, car.imgS, car.imgR, car.imgI, car.isDefault ? null : car.originalIndex);
+                    };
+                    cardHome.innerHTML = `
+                        <img src="${car.imgF}">
+                        <h4>${car.brand} ${car.model}</h4>
+                        <p style="color:var(--accent-blue); font-weight: 800; margin: 5px 0 0 0;">₹${car.price} Lakh</p>
+                    `;
+                    exclGrid.appendChild(cardHome);
+                }
+            });
+        }
+
+        function deleteCurrentCar() {
+            if(currentCarIndexInStorage !== null) {
+                if(confirm("क्या आप इस कार को हटाना चाहते हैं?")) {
+                    let cars = JSON.parse(localStorage.getItem('uploadedCars')) || [];
+                    cars.splice(currentCarIndexInStorage, 1);
+                    localStorage.setItem('uploadedCars', JSON.stringify(cars));
+                    alert("कार हटा दी गई है!");
+                    loadSavedCars();
+                    switchPage('home');
+                }
+            }
+        }
+
+        function handleCarSubmission(e) {
+            e.preventDefault();
+            
+            const fFile = document.getElementById('imgFront').files[0];
+            const sFile = document.getElementById('imgSide').files[0];
+            const rFile = document.getElementById('imgRear').files[0];
+            const iFile = document.getElementById('imgInterior').files[0];
+
+            let imgData = { f:'', s:'', r:'', i:'' };
+            let loadedCount = 0;
+
+            function saveIfDone() {
+                loadedCount++;
+                if(loadedCount === 4) {
+                    const newCar = {
+                        model: document.getElementById('formModel').value,
+                        brand: document.getElementById('formBrand').value,
+                        price: document.getElementById('formPrice').value,
+                        km: document.getElementById('formKm').value,
+                        fuel: document.getElementById('formFuel').value,
+                        imgF: imgData.f,
+                        imgS: imgData.s,
+                        imgR: imgData.r,
+                        imgI: imgData.i
+                    };
+
+                    let cars = JSON.parse(localStorage.getItem('uploadedCars')) || [];
+                    cars.push(newCar);
+                    localStorage.setItem('uploadedCars', JSON.stringify(cars));
+                    
+                    document.getElementById('listingForm').reset();
+                    loadSavedCars();
+                    switchPage('home');
+                }
+            }
+
+            const readerF = new FileReader(); readerF.onload = function(e){ imgData.f = e.target.result; saveIfDone(); }; readerF.readAsDataURL(fFile);
+            const readerS = new FileReader(); readerS.onload = function(e){ imgData.s = e.target.result; saveIfDone(); }; readerS.readAsDataURL(sFile);
+            const readerR = new FileReader(); readerR.onload = function(e){ imgData.r = e.target.result; saveIfDone(); }; readerR.readAsDataURL(rFile);
+            const readerI = new FileReader(); readerI.onload = function(e){ imgData.i = e.target.result; saveIfDone(); }; readerI.readAsDataURL(iFile);
+        }
+    </script>
+</body>
+</html>
